@@ -93,7 +93,8 @@
             font-size: 4.5rem;
             font-family: 'Sarabun', sans-serif;
             color: #2c3e50;
-            line-height: 1;
+            line-height: normal; 
+            padding: 5px 0;
         }
         button.option-btn.correct {
             background-color: #2ecc71;
@@ -109,6 +110,20 @@
         button.option-btn.wrong .thai-char {
             color: white;
         }
+        
+        /* Remark / Note Box Style */
+        #remark-box {
+            margin-top: 1.5rem;
+            font-size: 1rem;
+            color: #4a5568;
+            background-color: #fff9db;
+            border-left: 5px solid #f1c40f;
+            padding: 12px 15px;
+            border-radius: 8px;
+            text-align: left;
+            line-height: 1.4;
+        }
+        
         #feedback {
             margin-top: 1.5rem;
             font-size: 1.2rem;
@@ -157,10 +172,15 @@
                 gap: 10px;
             }
             button.option-btn {
-                padding: 1rem 0.5rem;
+                padding: 1.2rem 0.5rem;
             }
             .thai-char {
-                font-size: 3rem; /* Scaled down for smaller screens */
+                font-size: 3.5rem; 
+            }
+            #remark-box {
+                font-size: 0.9rem;
+                padding: 10px;
+                margin-top: 1rem;
             }
             #feedback {
                 font-size: 1.1rem;
@@ -195,19 +215,25 @@
         </button>
     </div>
 
+    <!-- Remark Box explaining placeholder อ -->
+    <div id="remark-box">
+        💡 <strong>Note:</strong> อ is where a consonant is placed, when you change a consonant then the sound will also change.
+    </div>
+
     <div id="feedback"></div>
     <button id="next-btn" onclick="loadNextQuestion()">Next Question</button>
 </div>
 
 <script>
-    // 6 unique vowels loaded safely using backticks to render HTML tags properly
+    // 6 unique vowels loaded safely using backticks to render HTML tags properly. 
+    // Using อ (O Ang) instead of hyphens so Android renders the top/bottom vowels cleanly.
     const allVowels = [
-        { char: '-า', pronounce: '-aa', hint: `Think of a man with the <span class='hint-highlight'>walking stick</span> saying "<span class='hint-highlight'>AA!</span> My back!"` },
-        { char: '-ี', pronounce: '-ee', hint: `Think of an <span class='hint-highlight'>eagle</span> flying <span class='hint-highlight'>above</span> a consonant.` },
-        { char: '-ู', pronounce: '-uu', hint: `Think of a <span class='hint-highlight'>U-Boat</span> (submarine) <span class='hint-highlight'>under</span> a consonant.` },
-        { char: 'โ-', pronounce: '-oh', hint: `An <span class='hint-highlight'>OAK</span> tree spreads evenly to left and right. All tree vowels are always <span class='hint-highlight'>TALLER and IN FRONT OF</span> a consonant.` },
-        { char: 'ไ-', pronounce: '-ai (spiky)', hint: `A spiky <span class='hint-highlight'>IVY</span> leaf! All tree vowels are always <span class='hint-highlight'>TALLER and IN FRONT OF</span> a consonant.` },
-        { char: 'ใ-', pronounce: '-ai (curly)', hint: `A curly <span class='hint-highlight'>IVY</span> vines! All tree vowels are always <span class='hint-highlight'>TALLER and IN FRONT OF</span> a consonant.` }
+        { char: 'อา', pronounce: '-aa', hint: `Think of a man with the <span class='hint-highlight'>walking stick</span> saying "<span class='hint-highlight'>AA!</span> My back!"` },
+        { char: 'อี', pronounce: '-ee', hint: `Think of an <span class='hint-highlight'>eagle</span> flying <span class='hint-highlight'>above</span> a consonant.` },
+        { char: 'อู', pronounce: '-uu', hint: `Think of a <span class='hint-highlight'>U-Boat</span> (submarine) <span class='hint-highlight'>under</span> a consonant.` },
+        { char: 'โอ', pronounce: '-oh', hint: `An <span class='hint-highlight'>OAK</span> tree spreads evenly to left and right. All tree vowels are always <span class='hint-highlight'>TALLER</span> and <span class='hint-highlight'>IN FRONT OF</span> a consonant.` },
+        { char: 'ไอ', pronounce: '-ai (spiky)', hint: `A spiky <span class='hint-highlight'>IVY</span> leaf! All tree vowels are always <span class='hint-highlight'>TALLER</span> and <span class='hint-highlight'>IN FRONT OF</span> a consonant.` },
+        { char: 'ใอ', pronounce: '-ai (curly)', hint: `A curly <span class='hint-highlight'>IVY</span> vines! All tree vowels are always <span class='hint-highlight'>TALLER</span> and <span class='hint-highlight'>IN FRONT OF</span> a consonant.` }
     ];
 
     let score = 0;
