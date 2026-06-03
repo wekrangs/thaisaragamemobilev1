@@ -15,7 +15,8 @@
             justify-content: center;
             min-height: 100vh;
             margin: 0;
-            padding: 15px;
+            position: relative;
+            padding: 20px;
             box-sizing: border-box;
         }
         #game-container {
@@ -26,6 +27,7 @@
             text-align: center;
             max-width: 700px;
             width: 100%;
+            z-index: 10;
             box-sizing: border-box;
         }
         h1 {
@@ -50,6 +52,7 @@
             align-items: center;
             justify-content: center;
             border-left: 5px solid #3498db;
+            box-sizing: border-box;
         }
         .meaning-text {
             font-size: 1.5rem;
@@ -145,55 +148,158 @@
             background-color: #2980b9;
         }
 
-        /* --- Mobile Responsiveness --- */
-        @media (max-width: 600px) {
+        /* --- Consonants Reference Table Widget Styles --- */
+        .reference-widget {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            background-color: rgba(255, 255, 255, 0.98);
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.18);
+            padding: 20px;
+            z-index: 1000;
+            border: 2px solid #3498db;
+            box-sizing: border-box;
+            max-width: 320px;
+        }
+        .reference-widget h3 {
+            margin: 0 0 15px 0;
+            font-size: 1.4rem;
+            color: #2c3e50;
+            text-align: center;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        
+        /* Internal scroll area for the 26 consonants */
+        .table-scroll-container {
+            max-height: 55vh; 
+            overflow-y: auto;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .ref-table {
+            border-collapse: collapse;
+            width: 100%; 
+            font-size: 1.1rem; 
+        }
+        .ref-table th, .ref-table td {
+            border: 1px solid #ecf0f1;
+            padding: 8px 12px; 
+            text-align: center;
+        }
+        .ref-table th {
+            background-color: #f9fbfd;
+            color: #7f8c8d;
+            font-weight: bold;
+            font-size: 1.1rem;
+            position: sticky; /* Keeps header visible while scrolling */
+            top: 0;
+        }
+        .ref-table .thai-table-char {
+            font-family: 'Sarabun', sans-serif;
+            font-weight: bold;
+            font-size: 1.8rem; 
+            color: #e67e22;
+            line-height: normal; 
+        }
+
+        /* --- Tablet Responsiveness --- */
+        @media (max-width: 1250px) {
+            .reference-widget {
+                position: absolute;
+                transform: scale(0.85);
+                transform-origin: top right;
+            }
+        }
+        
+        /* --- Mobile / Small Screen Responsiveness (Changes Order) --- */
+        @media (max-width: 950px) {
+            body {
+                justify-content: flex-start;
+            }
             #game-container {
-                padding: 1.5rem 1rem;
+                order: 1; /* Forces the game to render on top */
             }
-            h1 {
-                font-size: 1.5rem;
+            .reference-widget {
+                position: relative;
+                top: 0;
+                right: 0;
+                order: 2; /* Forces the table to render below the game */
+                margin-top: 25px;
+                margin-bottom: 20px;
+                transform: none;
+                width: 100%;
+                max-width: 400px;
             }
-            #progress {
-                font-size: 1rem;
-                margin-bottom: 1rem;
+            .table-scroll-container {
+                max-height: 40vh; /* Shorter scroll area on mobile */
             }
-            #hint-box {
-                padding: 1rem;
-                margin-bottom: 1.5rem;
-                min-height: 80px;
-            }
-            .meaning-text {
-                font-size: 1.2rem;
-            }
-            .hint-text {
-                font-size: 1rem;
-            }
-            #options {
-                gap: 10px;
-            }
-            button.option-btn {
-                padding: 1.2rem 0.5rem;
-            }
-            .thai-char {
-                font-size: 3.5rem; 
-            }
-            #remark-box {
-                font-size: 0.9rem;
-                padding: 10px;
-                margin-top: 1rem;
-            }
-            #feedback {
-                font-size: 1.1rem;
-                margin-top: 1rem;
-            }
+        }
+
+        /* --- Extra Small Mobile Tweaks --- */
+        @media (max-width: 600px) {
+            body { padding: 10px; }
+            #game-container { padding: 1.5rem 1rem; }
+            h1 { font-size: 1.5rem; }
+            #progress { font-size: 1rem; margin-bottom: 1rem; }
+            #hint-box { padding: 1rem; margin-bottom: 1.5rem; min-height: 80px; }
+            .meaning-text { font-size: 1.2rem; }
+            .hint-text { font-size: 1rem; }
+            #options { gap: 10px; }
+            button.option-btn { padding: 1.2rem 0.5rem; }
+            .thai-char { font-size: 3.5rem; }
+            #remark-box { font-size: 0.9rem; padding: 10px; margin-top: 1rem; }
+            #feedback { font-size: 1.1rem; margin-top: 1rem; }
+            .reference-widget { padding: 15px; max-width: 100%; }
+            .reference-widget h3 { font-size: 1.2rem; margin-bottom: 10px; }
         }
     </style>
 </head>
 <body>
 
+<!-- Side/Bottom Consonants Reference Table -->
+<div class="reference-widget">
+    <h3>Consonants Reference</h3>
+    <div class="table-scroll-container">
+        <table class="ref-table">
+            <tr>
+                <th>Consonant</th>
+                <th>Name</th>
+            </tr>
+            <tr><td class="thai-table-char">ก</td><td>Gor Gài</td></tr>
+            <tr><td class="thai-table-char">ข</td><td>Kŏr Kài</td></tr>
+            <tr><td class="thai-table-char">ค</td><td>Kor Kwaay</td></tr>
+            <tr><td class="thai-table-char">ง</td><td>Ngor Nguu</td></tr>
+            <tr><td class="thai-table-char">จ</td><td>Jor Jaan</td></tr>
+            <tr><td class="thai-table-char">ช</td><td>Chor Cháang</td></tr>
+            <tr><td class="thai-table-char">ซ</td><td>Sor Sôh</td></tr>
+            <tr><td class="thai-table-char">ด</td><td>Dor Dèk</td></tr>
+            <tr><td class="thai-table-char">ต</td><td>DTor DTào</td></tr>
+            <tr><td class="thai-table-char">อ</td><td>or aàng</td></tr>
+            <tr><td class="thai-table-char">บ</td><td>Bor Bai-Mái</td></tr>
+            <tr><td class="thai-table-char">ม</td><td>Mor Máa</td></tr>
+            <tr><td class="thai-table-char">น</td><td>Nor Nŭu</td></tr>
+            <tr><td class="thai-table-char">ป</td><td>BPor BPlaa</td></tr>
+            <tr><td class="thai-table-char">พ</td><td>Por Paan</td></tr>
+            <tr><td class="thai-table-char">ย</td><td>Yor Yák</td></tr>
+            <tr><td class="thai-table-char">ท</td><td>Tor Tá-Hăan</td></tr>
+            <tr><td class="thai-table-char">ห</td><td>Hŏr Hèeb</td></tr>
+            <tr><td class="thai-table-char">ว</td><td>Wor Wăen</td></tr>
+            <tr><td class="thai-table-char">ร</td><td>Ror Ruuea</td></tr>
+            <tr><td class="thai-table-char">ล</td><td>Lor Ling</td></tr>
+            <tr><td class="thai-table-char">ส</td><td>Sŏr Sŭuea</td></tr>
+            <tr><td class="thai-table-char">ถ</td><td>Tŏr Tŭng</td></tr>
+            <tr><td class="thai-table-char">ฟ</td><td>For Fan</td></tr>
+            <tr><td class="thai-table-char">ผ</td><td>Pŏr Pûeng</td></tr>
+            <tr><td class="thai-table-char">ฝ</td><td>Fŏr Făa</td></tr>
+        </table>
+    </div>
+</div>
+
 <div id="game-container">
     <h1>Sara Match</h1>
-    <div id="progress">Score: <span id="score">0</span> / 6</div>
+    <div id="progress">Score: <span id="score">0</span> / 9</div>
     
     <div id="hint-box">
         <div class="meaning-text" id="meaning-display"></div>
@@ -225,9 +331,8 @@
 </div>
 
 <script>
-    // 6 unique vowels loaded safely using backticks to render HTML tags properly. 
-    // Using อ (O Ang) instead of hyphens so Android renders the top/bottom vowels cleanly.
-    const allVowels = [
+    // Split into base vowels (first 6) and final vowels
+    const baseVowels = [
         { char: 'อา', pronounce: '-aa', hint: `Think of a man with the <span class='hint-highlight'>walking stick</span> saying "<span class='hint-highlight'>AA!</span> My back!"` },
         { char: 'อี', pronounce: '-ee', hint: `Think of an <span class='hint-highlight'>eagle</span> flying <span class='hint-highlight'>above</span> a consonant.` },
         { char: 'อู', pronounce: '-uu', hint: `Think of a <span class='hint-highlight'>U-Boat</span> (submarine) <span class='hint-highlight'>under</span> a consonant.` },
@@ -235,6 +340,21 @@
         { char: 'ไอ', pronounce: '-ai (spiky)', hint: `A spiky <span class='hint-highlight'>IVY</span> leaf! All tree vowels are always <span class='hint-highlight'>TALLER</span> and <span class='hint-highlight'>IN FRONT OF</span> a consonant.` },
         { char: 'ใอ', pronounce: '-ai (curly)', hint: `A curly <span class='hint-highlight'>IVY</span> vines! All tree vowels are always <span class='hint-highlight'>TALLER</span> and <span class='hint-highlight'>IN FRONT OF</span> a consonant.` }
     ];
+
+    const semiFinalVowels = [
+        { char: 'อะ', pronounce: '-a', hint: `Shaped like the rails of a baby rocking horse. Sounds like อา (-aa) but shorter.` },
+        { char: 'เอา', pronounce: '-ao', hint: `Think of a wifi <span class='hint-highlight'>ROU</span>ter with 2 <span class='hint-highlight'>ANTENNAS</span>. Sounds <span class='hint-highlight'>-AO</span> like the <span class='hint-highlight'>ROU</span> in the word <span class='hint-highlight'>ROU</span>ter.` }
+    ];
+
+    // The absolute last question to appear
+    const absoluteLastVowel = { 
+        char: 'ออ', 
+        pronounce: '-or', 
+        hint: `The consonant อ (<span class='hint-highlight'>OR aàng</span>) can also be a vowel when put after a consonant!` 
+    };
+
+    // Master list used specifically for picking random distractors
+    const allVowels = [...baseVowels, ...semiFinalVowels, absoluteLastVowel];
 
     let score = 0;
     let currentPool = [];
@@ -254,7 +374,14 @@
 
     function initGame() {
         score = 0;
-        currentPool = shuffleArray(allVowels);
+        
+        // Shuffle the groups independently
+        let shuffledBase = shuffleArray(baseVowels);
+        let shuffledSemiFinal = shuffleArray(semiFinalVowels);
+        
+        // Place the absoluteLastVowel at index 0 so it is drawn last (.pop)
+        currentPool = [absoluteLastVowel, ...shuffledSemiFinal, ...shuffledBase];
+        
         wrongPool = [];
         document.getElementById('score').innerText = score;
         loadNextQuestion();
@@ -275,7 +402,7 @@
             if (wrongPool.length === 0) {
                 document.getElementById('game-container').innerHTML = `
                     <h1>Game Complete!</h1>
-                    <h2 style="color: #27ae60;">Final Score: 6 / 6</h2>
+                    <h2 style="color: #27ae60;">Final Score: 9 / 9</h2>
                     <p>All vowels mastered.</p>
                     <button id="next-btn" style="display:inline-block;" onclick="location.reload()">Play Again</button>
                 `;
@@ -289,7 +416,7 @@
 
         currentQuestion = currentPool.pop();
         
-        // Pick 3 random distractors from the FULL list
+        // Pick 3 random distractors from the FULL list (all 9)
         let distractors = allVowels.filter(v => v.char !== currentQuestion.char);
         distractors = shuffleArray(distractors).slice(0, 3);
         
